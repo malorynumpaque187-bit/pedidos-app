@@ -1,0 +1,16 @@
+version: 0.2
+phases:
+ # ── FASE 1: Instalación
+  install:
+    runtime-versions:
+      python: 3.11
+    commands:
+      - pip install -r requirements.txt
+ # ── FASE 2: Construcción y pruebas
+  build:
+    commands:
+      - pytest tests/
+ # ── FASE 3: Post-construcción     
+  post_build:
+    commands:
+      - docker build -t pedidos-app .
